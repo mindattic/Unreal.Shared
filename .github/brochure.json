@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "kind": "library",
+  "tagline": "Run the real Unreal game with no window, on cue.",
+  "summary": "Unreal.Shared is the plugin every MindAttic Unreal game enables for an off-by-default --headless mode: no window, muted, and one log line that tells a script the game is ready to drive.",
+  "pitchTitle": "Automated testing for the game you actually ship",
+  "pitch": [
+    "Scripted tests are most useful when they run the real game, not a stripped-down test map. Unreal.Shared gives every MindAttic Unreal game one way to do that: launch with `--headless` or `MINDATTIC_HEADLESS=1`, and the game starts with no window, no splash and no sound, then writes exactly one `MINDATTIC_HEADLESS_READY <ProjectName>` line once the first map is loaded.",
+    "Off means off. Without the switch the plugin adds no flags, writes no log lines and changes nothing, so it is safe to leave enabled in every build.",
+    "Adoption is two entries in a `.uproject`. Nothing is copied into the game, and a game only touches the C++ API if it wants its own opt-ins, such as skipping the main menu, bound to one delegate.",
+    "The details are measured, not guessed. The README records which engine flags a plugin can still apply from `EarliestPossible` on UE 5.8 and which ones need the real command line, and the bundled launcher passes exactly those."
+  ],
+  "audience": [
+    { "title": "Unreal developers", "text": "Get a reliable headless launch mode for any game without writing engine start-up code yourself." },
+    { "title": "CI and test engineers", "text": "Start the game, wait on one log line, drive it, read the log, and stop it, from PowerShell." },
+    { "title": "Teams with Unity and Unreal games", "text": "Use the same switch and the same ready line in both engines, matched by Unity.Shared." }
+  ],
+  "features": [
+    { "title": "One switch", "text": "`--headless` or `-headless` (any case, as a whole argument) or `MINDATTIC_HEADLESS=1`, resolved once from the command line and environment." },
+    { "title": "No window from the switch alone", "text": "The `MindAtticHeadless` module loads at `EarliestPossible` and adds `-RenderOffScreen` and `-nosplash` early enough for the splash, RHI and Slate to obey them." },
+    { "title": "A ready line scripts can trust", "text": "Exactly one `MINDATTIC_HEADLESS_READY <ProjectName>` message, written after the engine loop finishes initialising and the first map is loaded." },
+    { "title": "Game hooks", "text": "`FMindAtticHeadless::IsActive()` and the `OnReady()` delegate let a game add its own headless behaviour; `HasSignalledReady()` covers late callers." },
+    { "title": "A launcher that fills the gaps", "text": "`tools/Start-Headless.ps1` runs a `.uproject` with `-game` or a built exe, adds `-unattended -nosound`, prints the log path and can wait for the ready line." },
+    { "title": "Frames still render", "text": "`-RenderOffScreen` keeps screenshots and frame read-back working; pass `-NullRhi` when you want no GPU work at all." },
+    { "title": "Test overrides", "text": "`SetActiveOverride` and `ClearActiveOverride` force the switch in tests, and `IsRequested` exposes the rule with no side effects." },
+    { "title": "Proven with real launches", "text": "A host project harness builds the plugin with UE 5.8 and launches it off, with the flag, with the variable and through the launcher, checking that no window ever opens." }
+  ],
+  "stepsTitle": "From plugin to scripted run",
+  "steps": [
+    { "title": "Clone it beside your game", "text": "The plugin is consumed from source, next to the game's repo." },
+    { "title": "Enable it in the .uproject", "text": "Add `MindAtticShared` to `Plugins` and the plugin folder to `AdditionalPluginDirectories`." },
+    { "title": "Launch headless", "text": "Run `Start-Headless.ps1 -Project <game>.uproject -Wait` or pass `--headless` yourself." },
+    { "title": "Drive and query", "text": "Once the ready line appears, the first map is up and your script takes over." }
+  ],
+  "quickstart": {
+    "title": "Run a game headless",
+    "text": "With Unreal.Shared cloned next to the game and the plugin enabled in its `.uproject`:",
+    "lang": "powershell",
+    "code": "..\\Unreal.Shared\\tools\\Start-Headless.ps1 -Project .\\MyGame.uproject -Wait"
+  },
+  "stack": ["C++ 20", "Unreal Engine 5.8", "PowerShell"],
+  "ecosystem": {
+    "text": [
+      "Unreal.Shared is enabled today by Unreal.Playground and SpaceGod.Unreal, among other MindAttic Unreal projects. It grows only when a second game would otherwise copy the same code.",
+      "Its Unity counterpart, Unity.Shared, follows the same headless contract, so one test script pattern covers both engines."
+    ],
+    "related": [
+      { "name": "Unity.Shared", "text": "The same headless contract for Unity games" },
+      { "name": "SpaceGod.Unreal", "text": "The real Sol system in Unreal, a consumer" },
+      { "name": "Unreal.Playground", "text": "A co-op souls-like demo, a consumer" }
+    ]
+  },
+  "status": {
+    "stage": "Stable",
+    "headline": "Version 1.0 in use; closing out the release",
+    "text": "The plugin, the launcher and the host-project harness are built and enabled by the MindAttic Unreal games. What remains is a bug hunt, a changelog with a verified consumer list, and the v1.0.0 tag.",
+    "milestone": "Unreal.Shared 1.0 headless plugin."
+  },
+  "callToAction": "Put your Unreal game under test",
+  "license": "MIT"
+}
