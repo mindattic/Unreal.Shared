@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+**Place in the ecosystem:** An engine kit (`docs/ECOSYSTEM.md` §2.1): the code every MindAttic Unreal game shares, starting with headless mode.
+
 `MindAtticShared`, the shared Unreal Engine 5.8 plugin for every MindAttic Unreal game. It holds the code the games
 would otherwise copy; today that is one runtime module, `MindAtticHeadless`, an off-by-default `--headless` launch
 mode so a test or CI script can run the real game with no window and know when it is up. The finished product is that
@@ -59,7 +61,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
   the contract against real launches (`tests/Run-HostProjectTests.ps1`).
 
 ### E2. Headless plugin 1.0 — UNRE-T6 — MS-17
-#### F2.1 Plugin correctness — UNRE-T8 — MS-17
+#### F2.1 Plugin without known bugs — UNRE-T8 — MS-17
 - **Exhaustive bughunt** — UNRE-T5 — MS-17. Every confirmed bug in the plugin, launcher and harness is found and
   fixed.
 
@@ -67,7 +69,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - **Changelog and consumers** — UNRE-T12 — MS-17. `CHANGELOG.md` has the 1.0 entry and the docs list the games that
   enable the plugin today.
 
-### E3. Adoption by the games — UNRE-T7 — MS-17
+### E3. Every Unreal game wired, 1.0 tagged — UNRE-T7 — MS-17
 #### F3.1 Consumer check — UNRE-T10 — MS-17
 - **Audit consuming projects** — UNRE-T13 — MS-17. Each consuming `.uproject` points at the plugin directory as
   documented and its headless run script calls `tools/Start-Headless.ps1`; gaps are reported to the owner and filed
@@ -83,6 +85,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - No credentials, no network access, no file writes outside the game's own log.
 
 ## 6. Interfaces and dependencies
+- **Platform owners it relies on** (`docs/ECOSYSTEM.md`): none; it is itself the platform for shared Unreal code.
 - **Consumers:** Unreal.Playground, SpaceGod.Unreal, Unreal.Eve, Unreal.SpaceGod (Cpp and CSharp),
   SpaceGod.Unreal.Cpp and SpaceGod.Unreal.CSharp; MindPuck.Unreal has not adopted it.
 - **Contract:** `FMindAtticHeadless` in `MindAtticHeadless.h`, the `MINDATTIC_HEADLESS` environment variable, the
@@ -97,3 +100,4 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from README, BIBLE, the code and the ticket history; built epic E1 recorded; MS-17 is the final milestone | MAT-T373 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 2 renamed, 0 buckets, 3 requires added; place in the ecosystem and platform owners named | MAT-T467 |

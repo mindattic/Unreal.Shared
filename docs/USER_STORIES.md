@@ -28,7 +28,7 @@ _Nothing recorded yet._
 | UNRE-T5 | 2026-11-24 | fix | open | Hunt the whole repo for real bugs with no time limit and fix every confirmed one | — |
 | UNRE-T6 | 2026-11-27 | feature | open | The MindAtticHeadless module correct and its contract documented | — |
 | UNRE-T7 | 2026-11-27 | feature | open | Every consuming Unreal game wired correctly, and 1.0 tagged | — |
-| UNRE-T8 | 2026-11-27 | feature | open | No known bugs in the plugin, launcher or host-project harness | — |
+| UNRE-T8 | 2026-11-27 | feature | open | The plugin, launcher and host-project harness have no known bugs | — |
 | UNRE-T9 | 2026-11-27 | feature | open | Changelog and consumer list for 1.0 | — |
 | UNRE-T10 | 2026-11-27 | feature | open | Each consuming .uproject and run script uses the plugin as documented | — |
 | UNRE-T11 | 2026-11-27 | feature | open | v1.0.0 tagged on GitHub | — |
