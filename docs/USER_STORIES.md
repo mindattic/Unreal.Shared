@@ -35,3 +35,12 @@ _Nothing recorded yet._
 | UNRE-T12 | 2026-11-27 | docs | open | Add CHANGELOG.md with the 1.0 entry and a README section listing the games that enable MindAtticShared today (Unreal.Playground, Unreal.SpaceGod Cpp/CSharp, SpaceGod.Unreal, Unreal.Eve) | — |
 | UNRE-T13 | 2026-11-27 | chore | open | Read each MindAttic .uproject that enables MindAtticShared: check its AdditionalPluginDirectories path and that its headless run script calls tools/Start-Headless.ps1; fix the README adoption table; report repos that need a fix or have not adopted it (e.g. MindPuck.Unreal) to the owner rather than editing them | — |
 | UNRE-T14 | 2026-11-27 | chore | open | Tag v1.0.0 on main and publish a GitHub release whose notes are the CHANGELOG 1.0 entry | — |
+| UNRE-T15 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | a06a6d3 |
+| UNRE-T16 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| UNRE-T17 | 2026-11-30 | feature | closed | MindAtticShared plugin with the off-by-default MindAtticHeadless module, its launcher and test harness | built: e192c42 |
+| UNRE-T18 | 2026-11-30 | feature | closed | The switch, the engine flags, OnReady and the ready line | built: e192c42 |
+| UNRE-T19 | 2026-11-30 | feature | closed | OnReady fires once and exactly one MINDATTIC_HEADLESS_READY <Project> line is logged when the first map is up, headless runs only | built: e192c42, Plugins/MindAtticShared/Source/MindAtticHeadless |
+| UNRE-T20 | 2026-11-30 | feature | closed | IsActive, SetActiveOverride/ClearActiveOverride, IsRequested and GetSuppliedEngineFlags let tests drive the rule | built: e192c42 |
+| UNRE-T21 | 2026-11-30 | feature | closed | tools/Start-Headless.ps1 and the host-project test harness | built: e192c42 |
+| UNRE-T22 | 2026-11-30 | feature | closed | tools/Start-Headless.ps1 runs a .uproject or a built exe headless, prints the log path and can wait for the ready line | built: e192c42, tools/Start-Headless.ps1 |
+| UNRE-T23 | 2026-11-30 | feature | closed | tests/HostProject and Run-HostProjectTests.ps1 check the off, flag, env and launcher runs against real launches | built: e192c42, tests/Run-HostProjectTests.ps1 |

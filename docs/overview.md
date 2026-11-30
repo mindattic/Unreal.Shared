@@ -13,6 +13,12 @@ MyGame.exe --headless            (or MINDATTIC_HEADLESS=1)
 
 The Unity counterpart is [Unity.Shared](https://github.com/mindattic/Unity.Shared), which follows the same headless contract.
 
+## Scope
+
+The complete product, built and unbuilt, is [SPEC.md](SPEC.md), with what is never part of it. The finish line is
+[RELEASE.md](RELEASE.md): MS-17, the 1.0 headless plugin with a changelog, every consuming game wired correctly and a
+v1.0.0 tag. It is the last milestone; a new shared module would be a new request for the owner.
+
 ## Why
 
 - One way to run any MindAttic Unreal game for a test or CI script: the real game, no window, driven and queried by a script.

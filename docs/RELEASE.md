@@ -35,10 +35,10 @@ Tasks: UNRE-T5 exhaustive bughunt; UNRE-T12 changelog and consumers; UNRE-T13 au
 UNRE-T14 tag v1.0.0.
 
 ## 5. Out of scope (not before this milestone)
-A new request that lands here is filed `proposed`, never approved automatically.
-- New shared modules no game consumes yet — the repo grows only when a second game would otherwise copy code.
-- Editing the consuming games from here: fixes they need are reported to the owner and filed in their own repos.
-- Unity parity work — that is Unity.Shared.
+This is the last milestone: reaching it finishes the product. Everything permanently outside it (speculative
+shared modules, game-specific behaviour, editing the consuming games from here, Unity parity, registry publishing) is
+on the **Never in the product** list in `docs/SPEC.md` §2.2. The whole product, built and unbuilt, is
+`docs/SPEC.md`.
 
 ## 6. Current verified state
 - `MindAtticShared` 1.0 with the `MindAtticHeadless` module, `tools/Start-Headless.ps1` and the host-project
@@ -50,3 +50,5 @@ A new request that lands here is filed `proposed`, never approved automatically.
 - 2026-11-27 — charter drafted from README, the git log and the open tickets; Legion vote (asked jointly with
   Unreal.Playground): Approve, 9 of 9 voters (plurality quorum reached, consensus 1.0); no dissent.
 - Triage: 1 open → done 0, duplicate 0, wont-do 0, kept 1; new: 2 epics, 4 features, 3 tasks (UNR-T128).
+- 2026-11-30 — MAT-T373 consolidation: 10 open → done 0, superseded 0, wont-do 0, kept 10; spec: built 5, active 4,
+  next milestones 0 stories (MS-17 is the last). Built epic UNRE-T17 recorded closed.
