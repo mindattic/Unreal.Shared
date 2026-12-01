@@ -66,7 +66,7 @@ Add the plugin and the directory it lives in. Relative paths are from the folder
 | Where the .uproject is | `AdditionalPluginDirectories` entry |
 |---|---|
 | repo root (`Unreal.Playground/UnrealSoulslike.uproject`) | `"../Unreal.Shared/Plugins"` |
-| a subfolder (`SpaceGod/Cpp/SpaceGod.uproject`, `Unreal.Playground/CSharp/...`, `*/CSharp/...`) | `"../../Unreal.Shared/Plugins"` |
+| a subfolder (`SpaceGod.Unreal/Cpp/SpaceGod.uproject`, `Unreal.SpaceGod/CSharp/UnrealSpaceGodCSharp.uproject`) | `"../../Unreal.Shared/Plugins"` |
 
 ```json
 {
