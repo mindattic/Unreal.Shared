@@ -100,4 +100,4 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from README, BIBLE, the code and the ticket history; built epic E1 recorded; MS-17 is the final milestone | MAT-T373 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 2 renamed, 0 buckets, 3 requires added; place in the ecosystem and platform owners named | MAT-T467 |
+| 2026-11-30 | MAT-T462 single-source pass: 2 renamed, 0 buckets, 3 requires added; place in the ecosystem and platform owners named | MAT-T467 |
