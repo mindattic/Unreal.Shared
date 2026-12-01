@@ -73,16 +73,16 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
   ready line, as CHANGELOG 1.0 says (filed after the epic rolled up, R13; the 2026-11-30 run stalled on the engine's
   ZenServer, not the plugin).
 
-### E3. Every Unreal game wired, 1.0 tagged — UNRE-T7 — MS-17
+### E3. Every Unreal game wired, 1.0 tagged — UNRE-T7 — built
 #### F3.1 Consumer check — UNRE-T10 — built
 - **Audit consuming projects** — UNRE-T13 — built. Evidence: ab7d68e and the audit note on the ticket. Each consuming `.uproject` points at the plugin directory as
   documented and its headless run script calls `tools/Start-Headless.ps1`; gaps are reported to the owner and filed
   in the game's repo.
 
-#### F3.2 Release tag (polish and release) — UNRE-T11 — MS-17
-- **Tag v1.0.0** — UNRE-T14 — MS-17. `v1.0.0` is tagged on main with a GitHub release whose notes are the changelog
+#### F3.2 Release tag (polish and release) — UNRE-T11 — built
+- **Tag v1.0.0** — UNRE-T14 — built. Evidence: v1.0.0 on 64b62ba, GitHub release. `v1.0.0` is tagged on main with a GitHub release whose notes are the changelog
   entry.
-- **Membrane: the 1.0 tag is what the audited games use** — UNRE-T24 — MS-17.
+- **Membrane: the 1.0 tag is what the audited games use** — UNRE-T24 — built. Evidence: the check in its close note.
 
 ## 5. Non-functional requirements
 - UE 5.8, Win64; the module depends on Core only and loads at `EarliestPossible`.
