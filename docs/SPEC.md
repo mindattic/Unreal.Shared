@@ -61,23 +61,28 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
   the contract against real launches (`tests/Run-HostProjectTests.ps1`).
 
 ### E2. Headless plugin 1.0 — UNRE-T6 — MS-17
-#### F2.1 Plugin without known bugs — UNRE-T8 — MS-17
-- **Exhaustive bughunt** — UNRE-T5 — MS-17. Every confirmed bug in the plugin, launcher and harness is found and
+#### F2.1 Plugin without known bugs — UNRE-T8 — built
+- **Exhaustive bughunt** — UNRE-T5 — built. Evidence: no confirmed bug, review notes on the ticket. Every confirmed bug in the plugin, launcher and harness is found and
   fixed.
 
-#### F2.2 Contract documented — UNRE-T9 — MS-17
-- **Changelog and consumers** — UNRE-T12 — MS-17. `CHANGELOG.md` has the 1.0 entry and the docs list the games that
+#### F2.2 Contract documented — UNRE-T9 — built
+- **Changelog and consumers** — UNRE-T12 — built. Evidence: dc51a0f. `CHANGELOG.md` has the 1.0 entry and the docs list the games that
   enable the plugin today.
 
+- **Membrane: headless plugin 1.0 works as one** — UNRE-T25 — MS-17. One launcher run of the host project to the
+  ready line, as CHANGELOG 1.0 says (filed after the epic rolled up, R13; the 2026-11-30 run stalled on the engine's
+  ZenServer, not the plugin).
+
 ### E3. Every Unreal game wired, 1.0 tagged — UNRE-T7 — MS-17
-#### F3.1 Consumer check — UNRE-T10 — MS-17
-- **Audit consuming projects** — UNRE-T13 — MS-17. Each consuming `.uproject` points at the plugin directory as
+#### F3.1 Consumer check — UNRE-T10 — built
+- **Audit consuming projects** — UNRE-T13 — built. Evidence: ab7d68e and the audit note on the ticket. Each consuming `.uproject` points at the plugin directory as
   documented and its headless run script calls `tools/Start-Headless.ps1`; gaps are reported to the owner and filed
   in the game's repo.
 
 #### F3.2 Release tag (polish and release) — UNRE-T11 — MS-17
 - **Tag v1.0.0** — UNRE-T14 — MS-17. `v1.0.0` is tagged on main with a GitHub release whose notes are the changelog
   entry.
+- **Membrane: the 1.0 tag is what the audited games use** — UNRE-T24 — MS-17.
 
 ## 5. Non-functional requirements
 - UE 5.8, Win64; the module depends on Core only and loads at `EarliestPossible`.
@@ -101,3 +106,4 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 |---|---|---|
 | 2026-11-30 | Specification written from README, BIBLE, the code and the ticket history; built epic E1 recorded; MS-17 is the final milestone | MAT-T373 |
 | 2026-11-30 | MAT-T462 single-source pass: 2 renamed, 0 buckets, 3 requires added; place in the ecosystem and platform owners named | MAT-T467 |
+| 2026-11-30 | Build-up comb (MAT-T484): the plugin's own source under `Plugins/` counted at last (R20); membranes UNRE-T24 (E3) and UNRE-T25 (E2) | UNRE-T24 |
