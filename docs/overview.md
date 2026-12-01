@@ -106,6 +106,22 @@ void FMyGameModule::StartupModule()
 - Bind `OnReady()` in `StartupModule` (or any time before the engine finishes initialising). It fires once, before the ready line, so anything it does is done when a script sees the line. Bound later, it never fires: check `HasSignalledReady()` instead.
 - Keep game-specific behaviour in the game. The plugin never skips menus or changes input.
 
+## Games that use it
+
+Every `.uproject` in the workspace that enables MindAtticShared, audited 2026-11-30 (UNRE-T13): each resolves its
+`AdditionalPluginDirectories` entry to this repo's `Plugins/`, and each headless run script calls `tools/Start-Headless.ps1`.
+
+| Game repo | .uproject | Headless run | State |
+|---|---|---|---|
+| Unreal.Playground | `UnrealSoulslike.uproject` | `tools/run.ps1 -Headless` | active |
+| SpaceGod.Unreal | `Cpp/SpaceGod.uproject` | `tools/play.ps1 -Offscreen` | active |
+| Unreal.Eve | `Unreal.Eve.uproject` | `tools/run.ps1 -Headless` | active |
+| Unreal.SpaceGod | `Cpp/UnrealSpaceGod.uproject`, `CSharp/UnrealSpaceGodCSharp.uproject` | `tools/play-headless.ps1` | archived |
+| SpaceGod.Unreal.Cpp | `Cpp/UnrealSpaceGod.uproject` | `tools/play-headless.ps1` | archived |
+| SpaceGod.Unreal.CSharp | `CSharp/UnrealSpaceGodCSharp.uproject` | `tools/play-headless.ps1` | archived |
+
+MindPuck.Unreal has not adopted it. Changes are listed in [CHANGELOG.md](../CHANGELOG.md).
+
 ## API
 
 All in `MindAtticHeadless.h`, class `FMindAtticHeadless`.
